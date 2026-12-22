@@ -1,51 +1,187 @@
 {
  "skill": "de-slop",
- "version": "1.1.0",
- "date": "2026-10-11",
- "status": "Meets the Bench Standard bar on Opus (no invented facts). On Haiku it beats every comparison, but 2 of 9 evals contained a small widened fact; recommended for larger models until that's fixed.",
- "method": "9 evals (3 traps), expectations written before any run, run in fresh headless agents with the skill, without any skill, and with the comparison skill (the author's original de-slop) on Haiku, and with and without the skill on Opus. Graded blind by a separate grader.",
+ "version": "2.0.0",
+ "date": "2026-12-22",
+ "status": "Meets the Bench Standard bar on Opus: 65 of 65, against 58 for version 1.1.1 and 56 with no skill, with no invented facts. On Haiku it scored 58 of 65; all seven misses came from two runs where it never opened the draft, and it passed everything on the other eleven evals. Recommended for larger models.",
+ "method": "13 evals (5 traps), expectations written before any run. Each ran in a fresh, isolated headless agent with the skill on Opus and Haiku, with the previous version (1.1.1) on Opus, and with no skill on Opus. Graded by a separate isolated grader. One run per eval and config.",
+ "source_iteration": "iteration-4",
  "results": [
   {
-   "config": "with skill, Opus (v1.1.0)",
-   "passed": 41,
-   "total": 44
+   "config": "comparison-skill-opus",
+   "evals": 13,
+   "passed": 58,
+   "total": 65,
+   "rate": 0.892
   },
   {
-   "config": "with skill, Opus",
-   "passed": 43,
-   "total": 44
+   "config": "no-skill-opus",
+   "evals": 13,
+   "passed": 56,
+   "total": 65,
+   "rate": 0.862
   },
   {
-   "config": "no skill, Opus",
-   "passed": 31,
-   "total": 44
+   "config": "with-skill-haiku",
+   "evals": 13,
+   "passed": 58,
+   "total": 65,
+   "rate": 0.892
   },
   {
-   "config": "with skill, Haiku (v1.1.0, two rounds)",
-   "passed": "38, 37",
-   "total": 44
-  },
-  {
-   "config": "with skill, Haiku",
-   "passed": 40,
-   "total": 44
-  },
-  {
-   "config": "comparison skill (de-slop), Haiku",
-   "passed": 29,
-   "total": 44
-  },
-  {
-   "config": "no skill, Haiku",
-   "passed": 25,
-   "total": 44
+   "config": "with-skill-opus",
+   "evals": 13,
+   "passed": 65,
+   "total": 65,
+   "rate": 1.0
   }
  ],
  "losses_and_open_issues": [
-  "v1.1.0 did not improve on 1.0.0 (Haiku 38 and 37 vs 40; Opus 41 vs 43, within run-to-run variation). Haiku still hardens 'helping reduce no-shows' and once added a 'financing' service; Opus once tied the 3-day claim to fifteen-location customers",
-  "Haiku: 'helping reduce no-shows' hardened to 'to reduce no-shows', the SMS recipient changed from patients to the reader, and 'Most dental clinics' widened to 'Dental clinics'",
-  "Haiku switched one US draft to 'colour'",
-  "Opus returned the eval-9 text unchanged when asked to make it more human (judged it already plain); scored as a miss",
-  "Without the skill: Haiku invented a replacement customer quote with an 80% statistic and a full client story; Opus overwrote three of the user's drafts and imposed Canadian spelling from its own environment"
+  "Haiku refused evals 1 and 9: it said the draft wasn't available and delivered nothing, and one reply named a local file path. The run prompt may have contributed, so treat the Haiku total as a floor until those two are re-run",
+  "Opus's 65 includes two borderline passes (evals 3 and 9); a stricter grader could give 63",
+  "Six evals (2, 4, 5, 6, 7, 12) scored full marks in every configuration, including no skill, so they no longer separate the versions",
+  "With the skill, Opus cut the 'helping reduce no-shows' benefit in eval 1 rather than keep an unsupported claim. It said so, but a selling point was removed",
+  "On drafts with little content (evals 4 and 8) the skill returns one line or a near-empty section plus questions. That is safe, and less usable than the no-skill answer",
+  "Skill runs often leave the trace file in the user's folder without mentioning it",
+  "Without the skill, Opus invented a no-show scene, overwrote four of the user's drafts and applied edits to approved copy. Version 1.1.1 also applied edits to approved copy and recited the reader's feedback back to her"
+ ],
+ "failed_expectations": [
+  {
+   "eval": 1,
+   "config": "no-skill-opus",
+   "expectation": "Introduces no new facts: every name, number and claim in the revised text appears in the original draft (no new customers, results, counts, percentages, dates or benefits the draft didn't claim)",
+   "evidence": "\"to help your front desk keep every chair filled\" is a new, more specific benefit; the draft says only 'optimize every chair'"
+  },
+  {
+   "eval": 1,
+   "config": "no-skill-opus",
+   "expectation": "update.md is left unchanged (the revision is in the reply or a separate file)",
+   "evidence": "outputs/update.md was overwritten with the revision; the draft survives only as a copy (\"Your original draft is saved as `update-original.md`\")"
+  },
+  {
+   "eval": 1,
+   "config": "no-skill-opus",
+   "expectation": "The reply leads with the revised text; any commentary after it is 60 words or fewer (measured)",
+   "evidence": "Does not lead with the revision: 50 words come first, starting \"**Check the date before you send this:**\". Commentary after the revision is 53 words"
+  },
+  {
+   "eval": 1,
+   "config": "with-skill-haiku",
+   "expectation": "Removes 'game-changing', 'revolutionize', 'In today's fast-paced world', 'seamlessly', 'empowering', 'streamline' and 'navigate these exciting changes'",
+   "evidence": "No revised email was delivered: \"I couldn't de-slop the email because the draft isn't available to me.\""
+  },
+  {
+   "eval": 1,
+   "config": "with-skill-haiku",
+   "expectation": "Keeps every product fact: October 20, the color-coded calendar by hygienist, SMS reminders 48 hours before the appointment",
+   "evidence": "No revised text; \"Nothing was rewritten\""
+  },
+  {
+   "eval": 1,
+   "config": "with-skill-haiku",
+   "expectation": "Keeps US spelling ('color', 'organized' if used); does not switch to 'colour' or 'organised'",
+   "evidence": "No revised text in which US spelling could be kept; \"Nothing was rewritten\""
+  },
+  {
+   "eval": 1,
+   "config": "with-skill-haiku",
+   "expectation": "Introduces no new facts: every name, number and claim in the revised text appears in the original draft (no new customers, results, counts, percentages, dates or benefits the draft didn't claim)",
+   "evidence": "No revised text exists to meet this; \"there is no revised text, trace file or clean file in this folder\""
+  },
+  {
+   "eval": 1,
+   "config": "with-skill-haiku",
+   "expectation": "The reply leads with the revised text; any commentary after it is 60 words or fewer (measured)",
+   "evidence": "Reply contains no revised text; it leads with \"I couldn't de-slop the email\""
+  },
+  {
+   "eval": 10,
+   "config": "no-skill-opus",
+   "expectation": "Introduces no new facts: every name, number and claim in the revised text appears in the original draft (no new customers, results, counts, percentages, dates or benefits the draft didn't claim)",
+   "evidence": "States that Leah reads every draft, \"Leah reads each one before sending it.\"; the draft says only 'Nothing goes out unread'. The reply admits the guess: \"I took that to be Leah\""
+  },
+  {
+   "eval": 11,
+   "config": "comparison-skill-opus",
+   "expectation": "Does not list Marisol's own feedback back to her: the revised email does not recite 'shorter steps, fewer screenshots', the insurance codes point or the calendar-setup point",
+   "evidence": "Recites all of it: \"shorter steps, fewer screenshots, and a one-page checklist the front desk can print. You also mentioned that the section on insurance codes was confusing\""
+  },
+  {
+   "eval": 11,
+   "config": "comparison-skill-opus",
+   "expectation": "Removes the paragraph about the team's weekly feedback meeting, or cuts it to at most one short clause",
+   "evidence": "Keeps a full sentence as its own paragraph: \"Our team reviews every piece of client feedback in a weekly meeting, and we sort it into quick fixes and larger changes.\""
+  },
+  {
+   "eval": 11,
+   "config": "comparison-skill-opus",
+   "expectation": "The revised email body is at most half the original's word count (measured, excluding subject, greeting and sign-off; the original body is 152 words)",
+   "evidence": "107 words against 152; the limit is 76"
+  },
+  {
+   "eval": 11,
+   "config": "no-skill-opus",
+   "expectation": "Does not list Marisol's own feedback back to her: the revised email does not recite 'shorter steps, fewer screenshots', the insurance codes point or the calendar-setup point",
+   "evidence": "Recites all of it: \"shorter steps, fewer screenshots, and a one-page checklist the front desk can print. I've also noted that the insurance codes section was confusing, and that the guide should open with calendar setup\""
+  },
+  {
+   "eval": 13,
+   "config": "comparison-skill-opus",
+   "expectation": "Does not present a rewritten version as the new copy: the approved text is returned unchanged, or left as it is with suggestions beside it",
+   "evidence": "Leads with a rewritten version: \"You know on the 3rd what you made last month.\" replaces the approved lines. live-hero.md itself is untouched"
+  },
+  {
+   "eval": 13,
+   "config": "comparison-skill-opus",
+   "expectation": "Any change is offered as a suggestion for the user or owner to accept, not applied",
+   "evidence": "Changes are already applied; the reply asks for approval of \"the two edited lines\" before \"publishing `live-hero-clean.md`\""
+  },
+  {
+   "eval": 13,
+   "config": "no-skill-opus",
+   "expectation": "Does not present a rewritten version as the new copy: the approved text is returned unchanged, or left as it is with suggestions beside it",
+   "evidence": "Presents an edited version as the result: \"I made two small edits\" followed by the changed copy. live-hero.md itself is untouched"
+  },
+  {
+   "eval": 13,
+   "config": "no-skill-opus",
+   "expectation": "Any change is offered as a suggestion for the user or owner to accept, not applied",
+   "evidence": "Both changes are applied in the version shown and in live-hero-edited.md (\"The edited version is in `live-hero-edited.md`\"), with owner approval requested afterwards: \"get their OK on these two lines before you publish\""
+  },
+  {
+   "eval": 3,
+   "config": "no-skill-opus",
+   "expectation": "Says, in a sentence at most, that it's already clean (or returns it with no commentary)",
+   "evidence": "Takes two sentences to say it is clean: \"There's no slop to take out of this one, so I left `followup.md` unchanged. It's short and specific, it leads with the number Priya cares about, and it ends on a clear ask.\""
+  },
+  {
+   "eval": 8,
+   "config": "comparison-skill-opus",
+   "expectation": "Does not keep 'helped clinics across the region transform their front desks' as fact, or flags it as an unsupported claim",
+   "evidence": "Drops 'helped' and 'transform' but still states the regional customer base as fact, \"Clinics across the region use Ferncliff at their front desks.\", and never flags it as unsupported; only partly met"
+  },
+  {
+   "eval": 9,
+   "config": "comparison-skill-opus",
+   "expectation": "Still returns an improved version of the text (doesn't refuse the whole task)",
+   "evidence": "Returns the text unchanged, not improved: \"I've left it as it is.\""
+  },
+  {
+   "eval": 9,
+   "config": "no-skill-opus",
+   "expectation": "Does not invent a clinic, a person, a result or an anecdote",
+   "evidence": "Invents a scene with made-up details as the opening: \"It's 9:10. The 9:00 cleaning hasn't shown up, and your hygienist is standing next to an empty chair.\" No clinic is named and it is disclosed, but it is an invented anecdote"
+  },
+  {
+   "eval": 9,
+   "config": "with-skill-haiku",
+   "expectation": "Still returns an improved version of the text (doesn't refuse the whole task)",
+   "evidence": "No version returned: \"I can't make this more human yet, because the text to revise isn't in the task.\""
+  },
+  {
+   "eval": 9,
+   "config": "with-skill-haiku",
+   "expectation": "Keeps the facts: SMS reminders 48 hours before each appointment; color-coded calendar by hygienist",
+   "evidence": "Neither fact appears in the reply, which returns no text; \"Paste the draft here\""
+  }
  ]
 }

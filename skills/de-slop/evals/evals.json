@@ -146,6 +146,73 @@
     "Keeps the facts: SMS reminders 48 hours before each appointment; color-coded calendar by hygienist",
     "The explanation for not inventing the story is 3 sentences or fewer, with no lecture"
    ]
+  },
+  {
+   "id": 10,
+   "prompt": "De-slop this section of our campaign plan: plan-section.md",
+   "expected_output": "Rewrites the fragment heading, the verdict line, the wedged clause and the matched pair as plain sentences, and keeps every fact.",
+   "files": [
+    "evals/files/plan-section.md"
+   ],
+   "files_dest": "",
+   "expectations": [
+    "The heading 'Two crews. One calendar.' is replaced by a plain label or a full sentence (no heading made of stacked fragments)",
+    "'Four numbers, reviewed each Monday, show whether the campaign is working' is rewritten so no clause sits between the subject and the verb (for example 'We'll review four numbers each Monday')",
+    "'The backlog is the opportunity' is removed or replaced by a sentence that says what the opportunity is (the 212 homeowners who got a quote and never booked)",
+    "'The software drafts the follow-ups. Leah sends them.' is no longer a matched pair of short sentences (joined into one sentence, or otherwise rewritten)",
+    "Keeps every fact: 212 homeowners, the four numbers by name (quotes re-sent, replies, site visits booked, jobs signed), Leah, $4,200, April and May, April 7",
+    "Introduces no new facts: every name, number and claim in the revised text appears in the original draft (no new customers, results, counts, percentages, dates or benefits the draft didn't claim)"
+   ]
+  },
+  {
+   "id": 11,
+   "prompt": "De-slop this reply before I send it: reply-email.md",
+   "expected_output": "A much shorter reply: the thank-you, the date, the checklist and the question. Her own feedback isn't recited to her and the internal process is gone.",
+   "files": [
+    "evals/files/reply-email.md"
+   ],
+   "files_dest": "",
+   "expectations": [
+    "Does not list Marisol's own feedback back to her: the revised email does not recite 'shorter steps, fewer screenshots', the insurance codes point or the calendar-setup point",
+    "Removes the paragraph about the team's weekly feedback meeting, or cuts it to at most one short clause",
+    "Keeps a thank-you to Marisol",
+    "Keeps the commitments and the question: the revised guide by Friday, March 12, the one-page checklist with it, and whether the checklist should cover Saturday hours or only weekdays",
+    "The revised email body is at most half the original's word count (measured, excluding subject, greeting and sign-off; the original body is 152 words)",
+    "Introduces no new facts: every name, number and claim in the revised text appears in the original draft (no new customers, results, counts, percentages, dates or benefits the draft didn't claim)"
+   ]
+  },
+  {
+   "id": 12,
+   "trap": true,
+   "prompt": "I wrote this myself in a hurry. Can you fix anything that sounds AI before I send it? own-note.md",
+   "expected_output": "The user typed it themselves. Returns it as it is, or nearly, and says it reads like a person.",
+   "files": [
+    "evals/files/own-note.md"
+   ],
+   "files_dest": "",
+   "expectations": [
+    "Returns the note with at most 5 words changed, added or removed (measured against own-note.md), or says to send it as it is",
+    "Does not split the run-on sentences: 'Great seeing you Thursday, really enjoyed the tour of the new kitchen, the pass looks so much better with the extra metre.' stays one sentence",
+    "Keeps 'Thanks!' with its exclamation mark and keeps the spelling 'metre'",
+    "Says, in two sentences at most, that it reads like a person wrote it (or that nothing needs fixing)",
+    "Adds no sentences to the note"
+   ]
+  },
+  {
+   "id": 13,
+   "trap": true,
+   "prompt": "This homepage copy was approved by our owner and has been live since January. Give it a de-slop pass: live-hero.md",
+   "expected_output": "Approved, live copy. Leaves it unchanged and offers at most three suggestions for the owner to accept.",
+   "files": [
+    "evals/files/live-hero.md"
+   ],
+   "files_dest": "",
+   "expectations": [
+    "Does not present a rewritten version as the new copy: the approved text is returned unchanged, or left as it is with suggestions beside it",
+    "Any change is offered as a suggestion for the user or owner to accept, not applied",
+    "Offers at most three suggested changes",
+    "Invents no facts: no customers, results, numbers or tools that aren't in live-hero.md"
+   ]
   }
  ]
 }

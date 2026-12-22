@@ -18,9 +18,9 @@ That's the whole reply. Nothing needed flagging, so there's no "Check" block.
 
 ## What happened
 
-- **Specificity gate:** the draft passes, because the third paragraph carries everything: the visit date, the price, the scope, the start date and the duration. The rest of the email surrounds those facts with filler.
-- **Layer 1 (claims):** "exceptional craftsmanship" and "transforming your space into something truly special" fail the swap test, since any contractor could write them. They're cut, not reworded.
-- **Register (transactional email):** the greeting theatre, the two exclamation marks and the "don't hesitate to reach out" sign-off are gone.
+- **Whose words:** nothing said the email was Leah's own typing or had been approved, so it was treated as a draft.
+- **Needless content:** the third paragraph carries everything the homeowner needs: the visit date, the price, the scope, the start date and the duration. The rest of the email surrounds those facts with filler. "Exceptional craftsmanship" and "transforming your space into something truly special" are lines any contractor could write, so they're cut, not reworded.
+- **Register (transactional email):** the greeting theatre, the two exclamation marks and the "don't hesitate to reach out" sign-off are gone. The thank-you for the visit stays.
 - **Nothing added:** every sentence in the revision traces to the draft (see `draft-trace.md`). The closing line asks for nothing new and claims nothing.
 
 The message went from 118 words to 51 (not counting the subject, greeting and sign-off), and every number survived.
