@@ -7,32 +7,32 @@
  "source_iteration": "iteration-4",
  "results": [
   {
-   "config": "comparison-skill-opus",
+   "config": "with skill, Opus",
+   "evals": 13,
+   "passed": 65,
+   "total": 65,
+   "rate": 1.0
+  },
+  {
+   "config": "previous version (1.1.1), Opus",
    "evals": 13,
    "passed": 58,
    "total": 65,
    "rate": 0.892
   },
   {
-   "config": "no-skill-opus",
+   "config": "no skill, Opus",
    "evals": 13,
    "passed": 56,
    "total": 65,
    "rate": 0.862
   },
   {
-   "config": "with-skill-haiku",
+   "config": "with skill, Haiku",
    "evals": 13,
    "passed": 58,
    "total": 65,
    "rate": 0.892
-  },
-  {
-   "config": "with-skill-opus",
-   "evals": 13,
-   "passed": 65,
-   "total": 65,
-   "rate": 1.0
   }
  ],
  "losses_and_open_issues": [
